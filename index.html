@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poradnik gracza Last Z</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #ff0000;
+            --gray: #2d2d2d;
+            --white: #ffffff;
+            --black: #0a0a0a;
+            --golden: #ffd700;
+            --maroon: #800000;
+            --blue: #0080ff;
+            --rose: #ff007f;
+            --yellow: #ffff00;
+            --orange: #ffa500;
+            --purple: #800080;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        body { background-color: var(--black); color: var(--white); line-height: 1.7; overflow-x: hidden; }
+
+        /* Navigation */
+        nav {
+            position: fixed; top: 0; width: 100%; background: rgba(0,0,0,0.95);
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 5%; z-index: 1000; border-bottom: 1px solid var(--red);
+        }
+        .nav-center { display: flex; gap: 20px; }
+        .nav-center a { color: var(--white); text-decoration: none; font-weight: bold; font-size: 0.9rem; }
+        .nav-center a:hover { color: var(--red); }
+        .discord-btn { width: 48px; }
+        .rules-btn { background: var(--red); color: var(--white); padding: 10px 20px; text-decoration: none; font-weight: bold; border-radius: 5px; font-size: 0.9rem; cursor: pointer; }
+
+        /* Sections */
+        section { padding: 100px 5% 50px; }
+        h2 { color: var(--red); margin-bottom: 25px; text-transform: uppercase; text-align: center; }
+
+        /* Boxes */
+        .content-box {
+            width: 100%; max-width: 1000px; margin: 0 auto 50px; background: rgba(0,0,0,0.7);
+            border: 1px solid rgba(255,255,255,0.1); border-radius: 15px; padding: 30px; position: relative; overflow: hidden;
+        }
+        .bg-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.2; z-index: 0; }
+        .content-inner { position: relative; z-index: 1; }
+
+        /* Tables */
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; background: rgba(0,0,0,0.4); }
+        th { background: rgba(255,0,0,0.3); padding: 12px; text-align: left; }
+        td { padding: 12px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        
+        /* Notes & Highlights */
+        .note { margin-top: 15px; background: rgba(255,255,255,0.05); padding: 15px; border-radius: 10px; font-size: 0.9rem; border: 1px solid var(--red); }
+        .text-orange { color: var(--orange); font-weight: bold; }
+        .text-purple { color: var(--purple); font-weight: bold; }
+        .text-blue { color: var(--blue); font-weight: bold; }
+        .text-red { color: var(--red); font-weight: bold; }
+        .text-mandatory { color: var(--red); font-weight: bold; }
+
+        /* Seasons & Slider */
+        .seasons-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+        .season-card { cursor: pointer; border: 2px solid var(--white); border-radius: 15px; overflow: hidden; transition: 0.3s; }
+        .season-card:hover { transform: scale(1.02); }
+        .season-card img { width: 100%; display: block; }
+        .slider { display: flex; gap: 20px; overflow-x: auto; padding: 20px 0; }
+        .card { min-width: 250px; cursor: pointer; border-radius: 15px; overflow: hidden; border: 1px solid var(--gray); }
+        .card img { width: 100%; }
+
+        /* Leadership */
+        .leader-img { width: 140px; height: 140px; border-radius: 15px; border: 3px solid var(--red); object-fit: cover; margin: 10px 0; }
+        .admin-row { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; margin-bottom: 30px; }
+        .admin-card { text-align: center; width: 150px; }
+        
+        /* Glows */
+        .glow-golden { color: var(--golden); text-shadow: 0 0 10px var(--golden), 0 0 20px var(--golden), 0 0 30px var(--golden); }
+        .glow-maroon { color: var(--maroon); text-shadow: 0 0 10px var(--maroon), 0 0 20px var(--maroon); }
+        .glow-blue { color: var(--blue); text-shadow: 0 0 10px var(--blue), 0 0 20px var(--blue); }
+        .glow-rose { color: var(--rose); text-shadow: 0 0 10px var(--rose), 0 0 20px var(--rose); }
+        .glow-yellow { color: var(--yellow); text-shadow: 0 0 10px var(--yellow), 0 0 20px var(--yellow); }
+        .role-title { font-weight: 800; font-size: 1.1rem; text-transform: uppercase; margin-bottom: 5px; }
+
+        /* Overlays */
+        .overlay { display: none; position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.95); z-index: 2000; justify-content: center; align-items: center; }
+        
+        /* Language Selection Buttons */
+        .rules-content { display: flex; flex-direction: column; gap: 15px; text-align: center; }
+        .lang-btn { 
+            display: block; width: 250px; background: var(--gray); color: var(--white); 
+            padding: 15px; border-radius: 10px; text-decoration: none; font-weight: bold; 
+            border: 1px solid var(--red); transition: 0.3s;
+        }
+        .lang-btn:hover { background: var(--red); transform: scale(1.05); }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="https://discord.gg/vpCbnSjW2j" target="_blank"><img src="https://raw.githubusercontent.com/25Hzblade/torrous.github.io/refs/heads/main/icons8-discord-48.png" class="discord-btn"></a>
+        <div class="nav-center">
+            <a href="#home">Start</a>
+            <a href="#seasons">Sezony</a>
+            <a href="#events">Wydarzenia</a>
+            <a href="#development">Rozwój</a>
+            <a href="#graphics">Grafiki</a>
+            <a href="#leadership">Przywództwo</a>
+        </div>
+        <a href="javascript:void(0)" class="rules-btn" onclick="document.getElementById('rules-overlay').style.display='flex'">Zasady</a>
+    </nav>
+
+    <section id="home" style="min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+        <h1 style="color: var(--red); font-size: 4rem; text-shadow: 0 0 20px var(--red);">PORADNIK GRACZA LAST Z</h1>
+        <p style="font-size: 1.5rem; text-shadow: 0 0 10px var(--white);">graj mądrze, wygrywaj regularnie</p>
+    </section>
+
+    <section id="seasons">
+        <h2>Sezony</h2>
+        <div class="seasons-grid">
+            <div class="season-card" onclick="window.location.href='https://wembiii.github.io/wolfteamLZ/#home'"><img src="https://raw.githubusercontent.com/wembiii/wolfteamLZarabic/refs/heads/main/ChatGPT%20Image%20May%206%2C%202026%2C%2001_37_30%20PM.png"></div>
+            <div class="season-card" onclick="window.location.href='https://lastzwiki.com/en/season-3.html'"><img src="https://raw.githubusercontent.com/wembiii/wolfteamLZarabic/refs/heads/main/ChatGPT%20Image%20May%206%2C%202026%2C%2001_40_03%20PM.png"></div>
+            <div class="season-card" onclick="window.location.href='https://lastzwiki.com/en/season-4.html'"><img src="https://raw.githubusercontent.com/wembiii/wolfteamLZarabic/refs/heads/main/ChatGPT%20Image%20May%206%2C%202026%2C%2001_39_29%20PM.png"></div>
+            <div class="season-card" onclick="document.getElementById('lightbox').style.display='flex'; document.getElementById('lb-img').src='https://raw.githubusercontent.com/wembiii/wolfteamLZarabic/refs/heads/main/vddvdv.jpg'"><img src="https://raw.githubusercontent.com/wembiii/wolfteamLZarabic/refs/heads/main/ChatGPT%20Image%20May%206%2C%202026%2C%2001_41_30%20PM.png"></div>
+        </div>
+    </section>
+
+    <section id="events">
+        <div class="content-box">
+            <img src="https://raw.githubusercontent.com/25Hzblade/torrous.github.io/refs/heads/main/full%20preparedness.png" class="bg-img">
+            <div class="content-inner">
+                <h2>Pełna gotowość</h2>
+                <table>
+                    <tr><th>TEMAT</th><th>ŹRÓDŁO PUNKTÓW (6 PKT KAŻDE)</th><th>PODSUMOWANIE</th></tr>
+                    <tr><td>Modyfikacja pojazdu</td><td>15 dziennych boomerów</td><td>Oszczędzaj klucze / plany za wszelką cenę na poniedziałek. Rób tylko boomery/zombie</td></tr>
+                    <tr><td>Rozbudowa schronu</td><td>Przyspieszacze budowy</td><td>Rób tylko, jeśli to obowiązkowe; jeśli nie, oszczędzaj wszystkie przyspieszacze na wtorek</td></tr>
+                    <tr><td>Era nauki</td><td>Przyspieszacze badań</td><td>Rób tylko, jeśli to obowiązkowe; jeśli nie, oszczędzaj wszystkie przyspieszacze na środę</td></tr>
+                    <tr><td>Rozbudowa armii</td><td>Szkolenie jednostek</td><td>Rób to codziennie, ale w miarę możliwości oszczędzaj przyspieszacze na piątek</td></tr>
+                    <tr><td>Inicjatywa bohaterów</td><td>Exp bohaterów</td><td>Rób to codziennie, ale unikaj nadmiernego wydawania, jeśli nie możesz osiągnąć #1 w Pełnej gotowości</td></tr>
+                </table>
+                <div class="note">UWAGA: Potrzebujesz 18 punktów, aby osiągnąć nagrodę końcową w Pełnej gotowości, więc skup się na zadaniach, które dają punkty, nie wpływając na postępy w Pojedynku Sojuszy (np. rozbudowa armii, inicjatywa bohaterów, modyfikacja pojazdu)</div>
+            </div>
+        </div>
+
+        <div class="content-box">
+            <img src="https://raw.githubusercontent.com/25Hzblade/torrous.github.io/refs/heads/main/Dynamic%20VS%20logo%20with%20vibrant%20sparks.png" class="bg-img">
+            <div class="content-inner">
+                <h2>Pojedynek sojuszy</h2>
+                <table>
+                    <tr><th>DZIEŃ</th><th>TEMAT</th><th>OBOWIĄZKOWE</th><th>CO DAJE PUNKTY</th></tr>
+                    <tr><td>Poniedziałek</td><td>Wzmocnienie pojazdów</td><td>Zacznij zbierać wydarzenia radarowe 1,5 dnia przed poniedziałkiem</td><td>Plany, klucze, boomery, zombie, wydarzenia radarowe, skrzynka komponentów zmodyfikowanego pojazdu</td></tr>
+                    <tr><td>Wtorek</td><td>Rozbudowa schronu</td><td>Wstrzymaj budowy do wtorku, aby zdobyć punkty poprzez moc struktury</td><td>Przyspieszacze budowy, rekrutacja uchodźców, <span class="text-orange">pomarańczowe</span> misje z tablicy</td></tr>
+                    <tr><td>Środa</td><td>Era nauki</td><td>Zachowaj odznaki badawcze na ten dzień</td><td>Przyspieszacze badań, odznaki, eskorta <span class="text-orange">pomarańczowych</span> ciężarówek</td></tr>
+                    <tr><td>Czwartek</td><td>Inicjatywa bohaterów</td><td>Zachowaj fragmenty / rdzenie mocy na ten dzień</td><td><span class="text-orange">Pomarańczowe</span>/<span class="text-purple">Fioletowe</span>/<span class="text-blue">Niebieskie</span> fragmenty, rdzenie mocy, stopy wzmacniające, bilety głównej rekrutacji, <span class="text-orange">pomarańczowe</span> książki umiejętności</td></tr>
+                    <tr><td>Piątek</td><td>Holistyczny rozwój</td><td>Musisz zacząć oszczędzać radar 2 dni przed tym dniem</td><td>Przyspieszacze szkolenia, wydarzenia radarowe</td></tr>
+                    <tr><td>Sobota</td><td>Pogromca wrogów</td><td>WŁĄCZ TARCZĘ, JEŚLI JESTEŚ NIEAKTYWNY W CIĄGU DNIA</td><td>Pokonaj jednostki T7 do T10, eskorta <span class="text-orange">pomarańczowych</span> ciężarówek</td></tr>
+                </table>
+                <div class="note">UWAGA: we wtorek / środę / piątek zaleca się używanie przyspieszaczy w zależności od czasu, w jakim masz wydarzenie Pełna gotowość</div>
+            </div>
+        </div>
+
+        <div class="content-box">
+            <h2>Miesięczny cykl wydarzeń</h2>
+            <ul>
+                <li>1. tydzień (wydarzenia oparte na fragmentach) -> Koło fortuny / Sklep Camilli / Pojedynek mistrzów</li>
+                <li>2. tydzień (wydarzenia oparte na ulepszaniu czołgów) -> Gacha GO / Światło świtu (Dawn’s Light)</li>
+                <li>3. tydzień (wydarzenia oparte na ekwipunku) -> Łup byczego oka (Bullseye Booty)</li>
+                <li>4. tydzień (oparte na odznakach badawczych / paliwie / przyspieszaczach) -> Szczęśliwy dyskont (Lucky Discounter)</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="development">
+        <div class="content-box">
+            <img src="https://raw.githubusercontent.com/25Hzblade/torrous.github.io/refs/heads/main/ChatGPT%20Image%20Mar%2021%2C%202026%2C%2006_46_37%20AM%20(1).png" class="bg-img">
+            <div class="content-inner">
+                <h2>Sposoby na cotygodniowe zdobywanie odłamków bohaterów</h2>
+                <ul>
+                    <li>Dannger Lurks (rajd na boomery): <span class="text-orange">x1 pomarańczowy fragment</span> / <span class="text-purple">x5 fioletowych fragmentów</span> -> DZIENNIE</li>
+                    <li>Pełna gotowość (nagroda końcowa): <span class="text-orange">x2 pomarańczowe fragmenty</span> / <span class="text-purple">x7 fioletowych fragmentów</span> - DZIENNIE</li>
+                    <li>Cotygodniowa nagroda za prezenty: <span class="text-orange">x6 pomarańczowych fragmentów</span> -> TYGODNIOWO</li>
+                    <li>Saga Zombie (poziom 9): <span class="text-orange">x24 pomarańczowe fragmenty</span> -> TYGODNIOWO</li>
+                    <li>Sklep chwały (Glory shop): <span class="text-orange">x10 pomarańczowych fragmentów</span> -> TYGODNIOWO</li>
+                    <li>Pomarańczowe / Fioletowe ciężarówki: <span class="text-orange">x4 ~ x12 pomarańczowych fragmentów</span> -> DZIENNIE</li>
+                </ul>
+            </div>
+        </div>
+        <div class="content-box">
+            <img src="https://raw.githubusercontent.com/25Hzblade/torrous.github.io/refs/heads/main/Futuristic%20research%20facility%20with%20geodesic%20dome.png" class="bg-img">
+            <div class="content-inner">
+                <h2>Priorytety badań</h2>
+                <ol style="margin-left: 20px;">
+                    <li>Nowy dom (New Home)</li><li>Elitarne jednostki</li><li>Szkolenie bohaterów</li><li>Zarządzanie kwaterą główną</li><li>Strategie militarne</li><li>Tarcza pokoju</li><li>Oblężenie (Seige to Seize)</li>
+                </ol>
+                <div class="note">UWAGA: <span class="text-blue">UZNAWANIE SOJUSZU (ALLIANCE RECOGNITION)</span> jest <span class="text-mandatory">obowiązkowe</span>, rozwijaj je podczas wykonywania innych badań. Nie ignoruj uznawania sojuszu, ponieważ może przynieść wiele nagród po jego MAKSYMALNYM rozwinięciu</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="graphics">
+        <h2>Grafiki</h2>
+        <div class="slider">
+            <div class="card" onclick="document.getElementById('lightbox').style.display='flex'; document.getElementById('lb-img').src=this.querySelector('img').src"><img src="https://raw.githubusercontent.com/25Hzblade/torrous.github.io/refs/heads/main/Zombie%20seige.png"></div>
+            <div class="card" onclick="document.getElementById('lightbox').style.display='flex'; document.getElementById('lb-img').src=this.querySelector('img').src"><img src="https://raw.githubusercontent.com/25Hzblade/torrous.github.io/refs/heads/main/alliance%20duel%20full.png"></div>
+            <div class="card" onclick="document.getElementById('lightbox').style.display='flex'; document.getElementById('lb-img').src=this.querySelector('img').src"><img src="https://raw.githubusercontent.com/25Hzblade/torrous.github.io/refs/heads/main/development.png"></div>
+            <div class="card" onclick="document.getElementById('lightbox').style.display='flex'; document.getElementById('lb-img').src=this.querySelector('img').src"><img src="https://raw.githubusercontent.com/25Hzblade/torrous.github.io/refs/heads/main/furylord.png"></div>
+            <div class="card" onclick="document.getElementById('lightbox').style.display='flex'; document.getElementById('lb-img').src=this.querySelector('img').src"><img src="https://raw.githubusercontent.com/25Hzblade/torrous.github.io/refs/heads/main/state%20ruler%202.png"></div>
+        </div>
+        <p style="text-align: center; margin-top: 20px;">stworzone przez Trayola <3</p>
+    </section>
+
+    <section id="leadership">
+        <h2>Przywództwo</h2>
+        <div class="content-box" style="text-align: center;">
+            <div style="margin-bottom: 50px;">
+                <div class="role-title glow-golden">LIDER</div>
+                <img src="https://raw.githubusercontent.com/25Hzblade/torrous.github.io/refs/heads/main/Trayola.PNG" class="leader-img">
+                <div style="font-weight: bold; font-size: 1.1rem;">Trayola</div>
+            </div>
+
+            <div class="admin-row">
+                <div class="admin-card">
+                    <div class="role-title glow-maroon">Warlord</div>
+                    <img src="https://raw.githubusercontent.com/wembiii/wolfteamLZ/refs/heads/main/whoiska%20warlord.PNG" class="leader-img">
+                    <div style="font-weight: bold;">WhoisKA</div>
+                </div>
+                <div class="admin-card">
+                    <div class="role-title glow-blue">Rekruter</div>
+                    <img src="https://raw.githubusercontent.com/25Hzblade/torrous.github.io/refs/heads/main/Scrummy.PNG" class="leader-img">
+                    <div style="font-weight: bold;">Scrummy31</div>
+                </div>
+                <div class="admin-card">
+                    <div class="role-title glow-rose">Muza</div>
+                    <img src="https://raw.githubusercontent.com/25Hzblade/torrous.github.io/refs/heads/main/VALQUIRIA.PNG" class="leader-img">
+                    <div style="font-weight: bold;">VALQUIRIA-</div>
+                </div>
+                <div class="admin-card">
+                    <div class="role-title glow-yellow">Lokaj</div>
+                    <img src="https://raw.githubusercontent.com/25Hzblade/torrous.github.io/refs/heads/main/Despotic%20Dave%20-%20BUTLER.PNG" class="leader-img">
+                    <div style="font-weight: bold;">Despotic dave</div>
+                </div>
+            </div>
+
+            <div class="admin-row">
+                <div class="admin-card">
+                    <img src="https://raw.githubusercontent.com/wembiii/wolfteamLZ/refs/heads/main/Paliko.PNG" class="leader-img">
+                    <div style="font-weight: bold;">Paliko</div>
+                </div>
+                <div class="admin-card">
+                    <img src="https://raw.githubusercontent.com/25Hzblade/torrous.github.io/refs/heads/main/Mi-reh%20-%20RECRUITER.PNG" class="leader-img">
+                    <div style="font-weight: bold;">Mi-reh</div>
+                </div>
+                <div class="admin-card">
+                    <img src="https://raw.githubusercontent.com/25Hzblade/torrous.github.io/refs/heads/main/SHA227.PNG" class="leader-img">
+                    <div style="font-weight: bold;">SHA227</div>
+                </div>
+                <div class="admin-card">
+                    <img src="https://raw.githubusercontent.com/wembiii/wolfteamLZ/refs/heads/main/mahmoud.PNG" class="leader-img">
+                    <div style="font-weight: bold;">Mahmoud12</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="overlay" id="rules-overlay" onclick="this.style.display='none'">
+        <div class="rules-content" onclick="event.stopPropagation()">
+            <h2 style="margin-bottom: 20px;">Wybierz język</h2>
+            <a href="https://wembiii.github.io/rules-EN/" class="lang-btn">Angielski</a>
+            <a href="https://wembiii.github.io/rules-TR/" class="lang-btn">Turecki</a>
+            <a href="https://wembiii.github.io/rules-BG/" class="lang-btn">Bułgarski</a>
+            <a href="https://wembiii.github.io/rules-PL/" class="lang-btn">Polski</a>
+            <a href="https://wembiii.github.io/rules-AR/" class="lang-btn">Arabski</a>
+            <p style="margin-top: 20px; font-size: 0.8rem; opacity: 0.7;">Kliknij gdziekolwiek, aby zamknąć</p>
+        </div>
+    </div>
+
+    <div class="overlay" id="lightbox" onclick="this.style.display='none'">
+        <img id="lb-img" style="max-width:90%; max-height:80%; border-radius:15px; border:2px solid white;">
+    </div>
+
+</body>
+</html>
